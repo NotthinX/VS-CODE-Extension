@@ -1,0 +1,74 @@
+{
+  "name": "vscode-extension",
+  "displayName": "Where's called?",
+  "description": "Show where functions are called",
+  "version": "0.0.1",
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "callLens.jumpTo",
+        "title": "Jump to reference"
+      },
+      {
+        "command": "callLens.showRefs",
+        "title": "Show function references"
+      }
+    ],
+    "configuration": {
+      "type": "object",
+      "title": "CallLens",
+      "properties": {
+        "callLens.codeLensStyle": {
+          "type": "string",
+          "default": "normal",
+          "description": "Visual style of CodeLens",
+          "enum": [
+            "compact",
+            "normal",
+            "prominent"
+          ],
+          "enumDescriptions": [
+            "Compact style with minimal spacing",
+            "Normal style with standard formatting",
+            "Prominent style with larger appearance and emojis"
+          ]
+        },
+        "callLens.showIcons": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show icons in CodeLens and QuickPick"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "webpack",
+    "watch": "webpack --watch"
+  },
+  "devDependencies": {
+    "@types/mocha": "^10.0.10",
+    "@types/node": "^22.19.17",
+    "@types/vscode": "^1.80.0",
+    "copy-webpack-plugin": "^14.0.0",
+    "ts-loader": "^9.5.4",
+    "typescript": "^5.9.3",
+    "webpack": "^5.105.3",
+    "webpack-cli": "^6.0.1"
+  },
+  "dependencies": {
+    "tree-sitter-java": "^0.23.5",
+    "tree-sitter-javascript": "^0.25.0",
+    "tree-sitter-python": "^0.25.0",
+    "web-tree-sitter": "^0.26.8"
+  }
+}
